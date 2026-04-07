@@ -101,6 +101,8 @@ train_iou = []  # 存储训练IoU
 test_iou = []   # 存储测试IoU
 train_se = []   # 存储训练Sensitivity
 test_se = []    # 存储测试Sensitivity
+train_dice = [] # 存储训练Dice
+test_dice = []  # 存储测试Dice
 best_iou = 0    # 存储最佳IoU
 for epoch in range(epochs):
     print(f'***************************{epoch + 1}/{epochs}*****************************')
@@ -140,10 +142,13 @@ for epoch in range(epochs):
     accuracy = Accuracy(pred, target)
     confusion_matrix(pred, target, os.path.join(root, 'metrics_out', 'train_confusion_matrix.jpg'))
 
+    dice = 2 * iou / (1 + iou) if iou > 0 else 0
     train_iou.append(iou)
     train_accuracy.append(accuracy)
     train_se.append(se)
+    train_dice.append(dice)
     print('iou:', iou)
+    print('dice:', round(dice, 4))
     print('accuracy:', accuracy)
     print('se:', se)
 
@@ -178,10 +183,13 @@ for epoch in range(epochs):
         accuracy = Accuracy(pred, target)
         confusion_matrix(pred, target, os.path.join(root, 'metrics_out', 'test_confusion_matrix.jpg'))
 
+        dice = 2 * iou / (1 + iou) if iou > 0 else 0
         test_iou.append(iou)
         test_accuracy.append(accuracy)
         test_se.append(se)
+        test_dice.append(dice)
         print('iou:', iou)
+        print('dice:', round(dice, 4))
         print('accuracy:', accuracy)
         print('se:', se)
 
@@ -235,4 +243,14 @@ for epoch in range(epochs):
     plt.grid()
     plt.legend(loc='best')
     plt.savefig(os.path.join(root, 'metrics_out', 'se.jpg'))
+    plt.clf()
+
+    # 绘制dice曲线
+    plt.plot(x, train_dice, c='m', label='train', alpha=0.7)
+    plt.plot(x, test_dice, c='c', label='test', alpha=0.6)
+    plt.xlabel('Epoch')
+    plt.ylabel('Dice')
+    plt.grid()
+    plt.legend(loc='best')
+    plt.savefig(os.path.join(root, 'metrics_out', 'dice.jpg'))
     plt.clf()
