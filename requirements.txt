@@ -1,0 +1,9 @@
+matplotlib
+numpy
+opencv_python
+Pillow
+scikit_learn
+scikit_plot
+torch
+torchkeras
+torchvision

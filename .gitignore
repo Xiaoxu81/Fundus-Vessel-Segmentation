@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+Lib/
+Scripts/
+share/
+pyvenv.cfg
+blood_vessel/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.qoder/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+test.ipynb
+
+# Dataset (too large, provide download link in README)
+FundusVessels/
+
+# Model weights (too large for git)
+saved_models/*.pth
+
+# OS files
+Thumbs.db
+.DS_Store
