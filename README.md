@@ -39,19 +39,19 @@
 ```
 输入 (3, 256, 256)
     │
-    ├── Encoder1: 3  → 64  (DoubleConv)
-    ├── Encoder2: 64 → 128 (MaxPool + DoubleConv)
-    ├── Encoder3: 128→ 256 (MaxPool + DoubleConv)
-    ├── Encoder4: 256→ 512 (MaxPool + DoubleConv)
+    ├── Encoder1: 3  → 32  (DoubleConv)           256×256
+    ├── Encoder2: 32 → 64  (MaxPool + DoubleConv)  128×128
+    ├── Encoder3: 64 → 128 (MaxPool + DoubleConv)   64×64
+    ├── Encoder4: 128→ 256 (MaxPool + DoubleConv)   32×32
     │
-    ├── Bottleneck: 512→1024 (MaxPool + DoubleConv)
+    ├── Bottleneck: 256→512 (MaxPool + DoubleConv)  16×16
     │
-    ├── Decoder4: 1024+512→512 (UpConv + DoubleConv)
-    ├── Decoder3: 512+256→256 (UpConv + DoubleConv)
-    ├── Decoder2: 256+128→128 (UpConv + DoubleConv)
-    ├── Decoder1: 128+64 → 64 (UpConv + DoubleConv)
+    ├── Decoder4: 512+256→256 (UpConv + DoubleConv) 32×32
+    ├── Decoder3: 256+128→128 (UpConv + DoubleConv) 64×64
+    ├── Decoder2: 128+64 → 64 (UpConv + DoubleConv) 128×128
+    ├── Decoder1: 64+32  → 32 (UpConv + DoubleConv) 256×256
     │
-    └── Output: 64→1 (1x1 Conv + Sigmoid)
+    └── Output: 32→1 (1x1 Conv + Sigmoid)
 输出 (1, 256, 256)
 ```
 
